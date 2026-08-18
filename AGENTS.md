@@ -2,35 +2,17 @@
 
 Instructions for AI coding agents working in this repository.
 
-## Read-only constraint
+## Ground rules
 
-Build Inspector, the product, is read-only: it never moves, deletes, renames, or edits project files; never runs builds or scripts; never mutates Git state. Code changes that give the app any write/mutate capability over inspected projects are out of scope unless a human explicitly redesigns this constraint.
+- Do not claim functionality that does not exist. If a feature isn't built, say so — don't imply it works.
+- The mock fixture (`lib/mockProject.ts`) is the current source of truth. This app does not scan real filesystems in v0.
+- Every explanation must distinguish **Verified**, **Inferred**, and **Unverified** confidence. Never mark something Verified without direct supporting evidence (filename convention alone is not verification — package.json contents, framework docs, or explicit structure are).
+- Prioritize project literacy over feature count. A smaller set of accurate, well-explained conventions beats a large set of shallow ones.
+- Avoid fake AI functionality — no chat, no "ask AI" affordances, no simulated intelligence. This is a deterministic, data-driven tool.
+- Keep dependencies light. Don't add a database, auth, analytics, an AI SDK, a component library, or a state-management framework without an explicit decision to do so.
+- Preserve the minimal visual system: white/near-white background, graphite typography, light gray rules, dense but calm information. No gradients, no glassmorphism, no giant rounded cards.
+- Do not add destructive filesystem behavior (moving, deleting, or renaming real files) without an explicit future decision. Build Inspector is read-only, by design, even when real scanning eventually arrives.
 
-## Never infer confidence dishonestly
+## Core principle
 
-Every `ProjectNode` carries a `Confidence` (`Verified` / `Inferred` / `Unverified`). Do not mark something `Verified` unless it is directly determined from filesystem structure, file contents, strong framework convention, package/config files, route structure, Git state, or known project documentation. When in doubt, `Unverified` is the correct answer — prefer admitting uncertainty over confidently explaining something incorrectly.
-
-## Preserve native macOS architecture
-
-- Swift + SwiftUI, AppKit only where SwiftUI can't do the job (floating `NSPanel`, Accessibility APIs).
-- No Electron. No web wrapper. No bundling a browser engine.
-- Public APIs only — no private API hacks for Accessibility/Finder integration, even if it would make hover resolution more reliable.
-
-## Performance matters
-
-- Inspector Mode must do nothing when OFF.
-- When ON, only poll/analyze while Finder is frontmost/relevant.
-- Cache analysis results (see `Cache/AnalysisCache.swift`) instead of re-walking the filesystem on every pointer move.
-- Do not add continuous or high-frequency Git operations.
-
-## Keep the app tiny
-
-Resist scope creep. The "Future ideas" section of the original spec (AI explanations, click-through to Build Explorer, SLUJ integration, other language/framework support, Spotlight integration, Finder contextual menus, etc.) is intentionally **documentation-only** for now — do not implement it without explicit direction.
-
-## Shared data model direction
-
-`ProjectNode` (see `docs/ARCHITECTURE.md`) is written to eventually be reusable by Build Explorer and SLUJ. Keep it framework-agnostic and UI-agnostic. Don't couple the macOS UI layer directly to filesystem or Accessibility APIs — go through `RoleClassifier` / `InspectorEngine`.
-
-## Rebuilding after source changes
-
-This project uses XcodeGen (`project.yml` → `BuildInspector.xcodeproj`). If you add/remove/move Swift files, run `xcodegen generate` again before building — the `.xcodeproj` is generated, not hand-maintained.
+> Show what you know. Show what you verified. Never disguise inference as fact.

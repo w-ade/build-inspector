@@ -1,0 +1,50 @@
+.wrapper {
+  padding: 8px 0 24px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--color-hover-bg);
+}
+
+.rowSelected,
+.rowSelected:hover {
+  background: var(--color-selected-bg);
+}
+
+.url {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.rowSelected .url,
+.rowSelected .type,
+.rowSelected .path {
+  color: var(--color-selected-text);
+}
+
+.meta {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.type {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.path {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-faint);
+}

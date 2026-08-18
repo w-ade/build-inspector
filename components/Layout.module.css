@@ -1,0 +1,42 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-width: 720px;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1px minmax(360px, 1fr);
+}
+
+.treePane {
+  min-width: 0;
+  overflow-y: auto;
+  background: var(--color-bg-inset);
+}
+
+.paneHeader {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 16px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-faint);
+  background: var(--color-bg-inset);
+}
+
+.divider {
+  background: var(--color-border);
+}
+
+.inspectorPane {
+  min-width: 0;
+  overflow-y: auto;
+  background: var(--color-bg);
+}

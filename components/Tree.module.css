@@ -1,0 +1,103 @@
+.tree {
+  padding: 4px 0 24px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding-right: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--color-text);
+}
+
+.row:hover {
+  background: var(--color-hover-bg);
+}
+
+.rowSelected,
+.rowSelected:hover {
+  background: var(--color-selected-bg);
+  color: var(--color-selected-text);
+}
+
+.disclosure {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-faint);
+  transition: transform 120ms ease;
+}
+
+.rowSelected .disclosure {
+  color: var(--color-selected-text);
+  opacity: 0.7;
+}
+
+.disclosureOpen {
+  transform: rotate(90deg);
+}
+
+.disclosureSpacer {
+  flex: none;
+  width: 14px;
+}
+
+.name {
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nameDir {
+  font-weight: 500;
+}
+
+.dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-left: auto;
+}
+
+.dotVerified {
+  background: var(--color-verified);
+}
+.dotInferred {
+  background: var(--color-inferred);
+}
+.dotUnverified {
+  background: var(--color-unverified);
+}
+
+.rowSelected .dot {
+  opacity: 0.85;
+}
+
+.route {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-text-faint);
+  margin-left: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowSelected .route {
+  color: var(--color-selected-text);
+  opacity: 0.65;
+}
+
+.empty {
+  padding: 24px 12px;
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+}

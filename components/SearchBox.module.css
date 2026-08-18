@@ -1,0 +1,42 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-bg-inset);
+}
+
+.icon {
+  flex: none;
+  color: var(--color-text-faint);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12.5px;
+}
+
+.input::placeholder {
+  color: var(--color-text-faint);
+}
+
+.clear {
+  flex: none;
+  border: none;
+  background: transparent;
+  color: var(--color-text-faint);
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+}
+
+.clear:hover {
+  color: var(--color-text);
+}

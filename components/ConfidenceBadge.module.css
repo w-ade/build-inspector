@@ -1,0 +1,42 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.verified {
+  color: var(--color-verified);
+  background: var(--color-verified-bg);
+}
+.verified .dot {
+  background: var(--color-verified);
+}
+
+.inferred {
+  color: var(--color-inferred);
+  background: var(--color-inferred-bg);
+}
+.inferred .dot {
+  background: var(--color-inferred);
+}
+
+.unverified {
+  color: var(--color-unverified);
+  background: var(--color-unverified-bg);
+}
+.unverified .dot {
+  background: var(--color-unverified);
+}
